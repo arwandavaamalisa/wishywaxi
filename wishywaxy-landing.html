@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WishyWaxy — Magical Coloring Books for Kids</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #F472B6;
+    --pink-dark: #EC4899;
+    --purple: #A855F7;
+    --purple-dark: #7C3AED;
+    --lavender: #EDE9FE;
+    --mint: #D1FAE5;
+    --yellow: #FEF3C7;
+    --white: #FFFFFF;
+    --text: #3B1F5E;
+    --text-light: #7C5C9A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #FDF4FF;
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* FLOATING SHAPES */
+  .shape {
+    position: fixed;
+    border-radius: 50%;
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 0;
+    animation: float 8s ease-in-out infinite;
+  }
+  .shape1 { width: 400px; height: 400px; background: var(--pink); top: -100px; left: -100px; animation-delay: 0s; }
+  .shape2 { width: 300px; height: 300px; background: var(--purple); bottom: 200px; right: -80px; animation-delay: 2s; }
+  .shape3 { width: 200px; height: 200px; background: #FBBF24; top: 50%; left: 50%; animation-delay: 4s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 16px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(253, 244, 255, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(168, 85, 247, 0.1);
+  }
+
+  .logo {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--pink-dark), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--purple); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--pink-dark), var(--purple));
+    color: white !important;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-weight: 700 !important;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(168, 85, 247, 0.4) !important; color: white !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 40px 80px;
+    position: relative; z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: #92400E;
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    animation: fadeDown 0.6s ease 0.1s both;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--pink-dark), var(--purple-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    max-width: 540px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+    animation: fadeDown 0.6s ease 0.2s both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    animation: fadeDown 0.6s ease 0.3s both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--pink-dark), var(--purple));
+    color: white;
+    padding: 16px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 30px rgba(168, 85, 247, 0.35);
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(168, 85, 247, 0.5); }
+
+  .btn-secondary {
+    background: white;
+    color: var(--purple);
+    padding: 16px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: 2px solid var(--purple);
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { background: var(--lavender); transform: translateY(-3px); }
+
+  .hero-emojis {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    animation: fadeDown 0.6s ease 0s both;
+    display: block;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* STATS */
+  .stats {
+    background: white;
+    padding: 60px 40px;
+    display: flex; justify-content: center; gap: 60px; flex-wrap: wrap;
+    border-top: 1px solid rgba(168,85,247,0.1);
+    border-bottom: 1px solid rgba(168,85,247,0.1);
+    position: relative; z-index: 1;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--pink-dark), var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label { color: var(--text-light); font-weight: 600; font-size: 0.9rem; }
+
+  /* PRODUCTS */
+  .section {
+    padding: 100px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: var(--lavender);
+    color: var(--purple-dark);
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .section-sub {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    margin-bottom: 60px;
+    max-width: 500px;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(168, 85, 247, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid rgba(168,85,247,0.08);
+  }
+  .product-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(168, 85, 247, 0.18); }
+
+  .product-img {
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+  }
+  .p1 { background: linear-gradient(135deg, #FCE7F3, #FDE68A); }
+  .p2 { background: linear-gradient(135deg, #EDE9FE, #DBEAFE); }
+  .p3 { background: linear-gradient(135deg, #D1FAE5, #FEF3C7); }
+
+  .product-info { padding: 24px; }
+  .product-info h3 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .product-info p { color: var(--text-light); font-size: 0.95rem; margin-bottom: 16px; line-height: 1.6; }
+
+  .product-price {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .price {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--purple-dark);
+  }
+  .buy-btn {
+    background: linear-gradient(135deg, var(--pink-dark), var(--purple));
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: transform 0.2s;
+  }
+  .buy-btn:hover { transform: scale(1.05); }
+
+  /* SERVICES */
+  .services-bg {
+    background: linear-gradient(135deg, #FDF4FF, #EDE9FE);
+    padding: 100px 40px;
+    position: relative; z-index: 1;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(168, 85, 247, 0.08);
+    transition: transform 0.3s;
+    border: 1px solid rgba(168,85,247,0.08);
+  }
+  .service-card:hover { transform: translateY(-6px); }
+
+  .service-icon { font-size: 3rem; margin-bottom: 16px; display: block; }
+  .service-card h3 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .service-card p { color: var(--text-light); font-size: 0.95rem; line-height: 1.6; margin-bottom: 16px; }
+  .service-price { color: var(--purple-dark); font-weight: 700; font-size: 1rem; }
+
+  /* TESTIMONIALS */
+  .testimonials { padding: 100px 40px; position: relative; z-index: 1; }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .testi-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 4px 20px rgba(168, 85, 247, 0.08);
+    border: 1px solid rgba(168,85,247,0.08);
+  }
+
+  .stars { color: #FBBF24; font-size: 1.2rem; margin-bottom: 12px; }
+  .testi-text { color: var(--text); line-height: 1.7; margin-bottom: 16px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .av1 { background: #FCE7F3; }
+  .av2 { background: #EDE9FE; }
+  .av3 { background: #D1FAE5; }
+  .testi-name { font-weight: 700; font-size: 0.95rem; }
+  .testi-loc { color: var(--text-light); font-size: 0.85rem; }
+
+  /* CTA */
+  .cta-section {
+    background: linear-gradient(135deg, var(--pink-dark), var(--purple-dark));
+    padding: 100px 40px;
+    text-align: center;
+    position: relative; z-index: 1;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '🧚✨🦄🐉🌈';
+    position: absolute;
+    font-size: 8rem;
+    opacity: 0.06;
+    top: -20px; left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    letter-spacing: 20px;
+  }
+
+  .cta-section h2 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: white;
+    margin-bottom: 16px;
+  }
+  .cta-section p { color: rgba(255,255,255,0.8); font-size: 1.1rem; margin-bottom: 40px; }
+
+  .btn-white {
+    background: white;
+    color: var(--purple-dark);
+    padding: 16px 40px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.1rem;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  }
+  .btn-white:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+
+  /* FOOTER */
+  footer {
+    background: var(--text);
+    color: rgba(255,255,255,0.7);
+    padding: 60px 40px 40px;
+    text-align: center;
+    position: relative; z-index: 1;
+  }
+
+  .footer-logo {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 8px;
+  }
+
+  .footer-tagline { margin-bottom: 32px; }
+
+  .footer-links {
+    display: flex; gap: 24px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 32px; list-style: none;
+  }
+  .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--pink); }
+
+  .social-links { display: flex; gap: 16px; justify-content: center; margin-bottom: 32px; }
+  .social-btn {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .social-btn:hover { background: rgba(255,255,255,0.2); transform: translateY(-3px); }
+
+  .footer-copy { font-size: 0.85rem; opacity: 0.5; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    .stats { gap: 30px; padding: 40px 24px; }
+    .section { padding: 60px 24px; }
+    .services-bg { padding: 60px 24px; }
+    .testimonials { padding: 60px 24px; }
+    .cta-section { padding: 60px 24px; }
+    footer { padding: 40px 24px 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="shape shape1"></div>
+<div class="shape shape2"></div>
+<div class="shape shape3"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">✨ WishyWaxy</div>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="https://etsy.com/shop/WishyWaxy" class="nav-cta">Shop Now 🛒</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <span class="hero-emojis">🧚 🦄 🐉 🏰</span>
+    <div class="hero-badge">✨ Magical Digital Products for Kids</div>
+    <h1>Bring Fairy Tales<br><span>to Life with Color!</span></h1>
+    <p>Printable coloring books, cute sticker packs, and custom avatars — all crafted with AI magic for your little ones.</p>
+    <div class="hero-btns">
+      <a href="https://etsy.com/shop/WishyWaxy" class="btn-primary">🛒 Shop on Etsy</a>
+      <a href="#products" class="btn-secondary">See Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">20+</div>
+    <div class="stat-label">Coloring Pages</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Digital & Printable</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">Ages 3-7</div>
+    <div class="stat-label">Perfect For</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">⭐ 5.0</div>
+    <div class="stat-label">Customer Rating</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="section-tag">🎨 Our Products</div>
+  <h2 class="section-title">Magical Products<br>for Little Artists</h2>
+  <p class="section-sub">Instant download — print and color right away!</p>
+
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img p1">🧚</div>
+      <div class="product-info">
+        <h3>Fairy Tale Coloring Book</h3>
+        <p>20 magical pages featuring fairies, dragons, unicorns & enchanted castles. Perfect for ages 3-7!</p>
+        <div class="product-price">
+          <span class="price">$4.99</span>
+          <a href="https://etsy.com/shop/WishyWaxy" class="buy-btn">Buy Now →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img p2">🏷️</div>
+      <div class="product-info">
+        <h3>Kawaii Sticker Pack</h3>
+        <p>Adorable printable sticker sheets with cute fairy tale characters. Great for planners & crafts!</p>
+        <div class="product-price">
+          <span class="price">$2.99</span>
+          <a href="https://etsy.com/shop/WishyWaxy" class="buy-btn">Buy Now →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img p3">🧑‍🎨</div>
+      <div class="product-info">
+        <h3>Custom Avatar</h3>
+        <p>Get a unique AI-generated chibi avatar of yourself or your child in magical fairy tale style!</p>
+        <div class="product-price">
+          <span class="price">$9.99</span>
+          <a href="https://etsy.com/shop/WishyWaxy" class="buy-btn">Order →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<div class="services-bg" id="services">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-tag">💼 Our Services</div>
+    <h2 class="section-title">We Also Create<br>Custom Digital Magic</h2>
+    <p class="section-sub">Need something unique? We've got you covered!</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">🖼️</span>
+        <h3>Custom Coloring Book</h3>
+        <p>We'll create a personalized coloring book with your chosen theme, characters, and style.</p>
+        <div class="service-price">Starting from $15</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🌐</span>
+        <h3>Landing Page / Website</h3>
+        <p>Beautiful, mobile-friendly websites for your brand or business. Fast delivery!</p>
+        <div class="service-price">Starting from $30</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🎬</span>
+        <h3>Animated Content</h3>
+        <p>Short AI animations for TikTok, Instagram Reels, or YouTube Shorts for your brand.</p>
+        <div class="service-price">Starting from $20</div>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🏷️</span>
+        <h3>Sticker Pack Design</h3>
+        <p>Custom sticker packs for your brand, event, or personal use. Printable & digital.</p>
+        <div class="service-price">Starting from $10</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div style="max-width:1100px; margin:0 auto; text-align:center;">
+    <div class="section-tag">⭐ Reviews</div>
+    <h2 class="section-title" style="margin-bottom:16px;">Loved by Families<br>Around the World</h2>
+    <p class="section-sub" style="margin: 0 auto 60px;">Here's what our customers say!</p>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="testi-text">"My daughter absolutely loves this coloring book! The illustrations are so cute and the quality is amazing. Instant download worked perfectly!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar av1">👩</div>
+          <div>
+            <div class="testi-name">Sarah M.</div>
+            <div class="testi-loc">🇺🇸 United States</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="testi-text">"Sangat bagus! Anak saya langsung suka mewarnai halaman unicornnya. Harga terjangkau dan kualitas gambarnya luar biasa!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar av2">👩</div>
+          <div>
+            <div class="testi-name">Dewi R.</div>
+            <div class="testi-loc">🇮🇩 Indonesia</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <p class="testi-text">"The custom avatar was beyond my expectations! So detailed and magical. Will definitely order again for my kids' birthdays!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar av3">👨</div>
+          <div>
+            <div class="testi-name">James K.</div>
+            <div class="testi-loc">🇬🇧 United Kingdom</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>Ready to Start the Magic? ✨</h2>
+  <p>Join hundreds of families who love WishyWaxy products!</p>
+  <a href="https://etsy.com/shop/WishyWaxy" class="btn-white">🛒 Visit Our Etsy Shop</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">✨ WishyWaxy</div>
+  <div class="footer-tagline">Magical Coloring Books for Little Artists</div>
+
+  <ul class="footer-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="https://etsy.com/shop/WishyWaxy">Etsy Shop</a></li>
+    <li><a href="mailto:hello@wishywaxy.com">Contact</a></li>
+  </ul>
+
+  <div class="social-links">
+    <a href="#" class="social-btn">🎵</a>
+    <a href="#" class="social-btn">📸</a>
+    <a href="#" class="social-btn">📌</a>
+    <a href="#" class="social-btn">▶️</a>
+  </div>
+
+  <div class="footer-copy">© 2025 WishyWaxy — All rights reserved. Made with ✨ and AI magic.</div>
+</footer>
+
+</body>
+</html>
